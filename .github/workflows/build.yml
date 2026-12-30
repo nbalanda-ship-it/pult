@@ -1,0 +1,17 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python pult_app.py --selftest
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --windowed --name PultOrganizatora pult_app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PultOrganizatora
+          path: dist/PultOrganizatora.exe
